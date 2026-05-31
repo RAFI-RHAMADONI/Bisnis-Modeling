@@ -1,0 +1,1494 @@
+<?php
+// StokPintar.id - SaaS Profile Website (Frontend Only)
+?>
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StokPintar.id - Keputusan Bisnis Lebih Cerdas dengan Data</title>
+    <meta name="description" content="Platform SaaS AI untuk UMKM Indonesia. Optimalkan stok, cegah kehabisan barang, dan tingkatkan arus kas secara otomatis.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            /* Color Palette */
+            --deep-space-blue: #041734;
+            --charcoal-slate: #0f172a;
+            --dark-steel: #1f2937;
+            --navy-black: #061220;
+            --deep-ocean-blue: #001027;
+            
+            --vivid-blue: #008ef0;
+            --electric-blue: #0075ff;
+            
+            --text-white: #ffffff;
+            --light-ash: #a7babe;
+            --success-green: #10b981;
+            
+            /* Border Radius */
+            --radius-card: 16px;
+            --radius-btn: 8px;
+            --radius-pill: 9999px;
+            
+            /* Shadows & Effects */
+            --shadow-subtle: 0 8px 30px rgba(0, 117, 255, 0.08);
+            --shadow-hover: 0 20px 40px rgba(0, 142, 240, 0.15);
+            --border-subtle: 1px solid rgba(167, 186, 190, 0.08);
+            --border-highlight: 1px solid rgba(0, 142, 240, 0.4);
+            
+            /* Animation Timings */
+            --ease-luxurious: cubic-bezier(0.2, 0.8, 0.2, 1);
+            --ease-slow: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Resets & Base Styles */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--navy-black);
+            color: var(--light-ash);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--text-white);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.4s var(--ease-luxurious);
+        }
+
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section {
+            padding: 120px 0;
+            position: relative;
+        }
+        
+        .section-alt {
+            background-color: var(--deep-ocean-blue);
+        }
+
+        /* Ambient Orbs (Mewah Effect) */
+        .ambient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: 0;
+            opacity: 0.4;
+            animation: orbFloat 12s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+        .orb-1 { width: 400px; height: 400px; background: rgba(0, 142, 240, 0.15); top: 10%; left: 5%; }
+        .orb-2 { width: 500px; height: 500px; background: rgba(0, 117, 255, 0.12); bottom: -5%; right: 5%; animation-delay: -6s; }
+        
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -40px) scale(1.1); }
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: var(--radius-btn);
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.5s var(--ease-luxurious);
+            border: none;
+            gap: 10px;
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.7s var(--ease-luxurious);
+        }
+        
+        .btn:hover::before { left: 100%; }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--electric-blue), var(--vivid-blue));
+            color: var(--text-white);
+            box-shadow: var(--shadow-subtle);
+            animation: pulseGlow 4s infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(0, 142, 240, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 142, 240, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 142, 240, 0); }
+        }
+        
+        .btn-primary:hover {
+            box-shadow: 0 10px 30px rgba(0, 142, 240, 0.4);
+            transform: translateY(-3px);
+        }
+        
+        .btn-secondary {
+            background: rgba(31, 41, 55, 0.5);
+            color: var(--text-white);
+            border: 1px solid var(--dark-steel);
+            backdrop-filter: blur(12px);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(31, 41, 55, 0.8);
+            border-color: var(--vivid-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 142, 240, 0.15);
+        }
+
+        .btn-sm { padding: 10px 20px; font-size: 14px; }
+
+        /* Badges & Pills */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: var(--radius-pill);
+            font-size: 13px;
+            font-weight: 600;
+            backdrop-filter: blur(8px);
+        }
+        
+        .badge-blue {
+            background: rgba(0, 142, 240, 0.1);
+            color: var(--vivid-blue);
+            border: 1px solid rgba(0, 142, 240, 0.2);
+            box-shadow: 0 0 20px rgba(0, 142, 240, 0.1);
+        }
+
+        .badge-green {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-green);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            transition: all 0.6s var(--ease-luxurious);
+            background: rgba(6, 18, 32, 0);
+            border-bottom: 1px solid rgba(255,255,255,0);
+        }
+
+        .navbar.scrolled {
+            padding: 14px 0;
+            background: rgba(6, 18, 32, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .navbar .container {
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-white);
+            display: flex; align-items: center; gap: 10px;
+            letter-spacing: -0.5px;
+            transition: transform 0.4s var(--ease-luxurious);
+        }
+        
+        .logo:hover { transform: scale(1.05); }
+        .logo-icon { color: var(--vivid-blue); }
+
+        .nav-links { display: flex; gap: 36px; align-items: center; }
+
+        .nav-links a.menu-item {
+            color: var(--light-ash);
+            font-size: 14px;
+            font-weight: 500;
+            position: relative;
+        }
+        
+        .nav-links a.menu-item::after {
+            content: ''; position: absolute; bottom: -4px; left: 50%; width: 0; height: 2px;
+            background: var(--vivid-blue);
+            transition: all 0.4s var(--ease-luxurious);
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .nav-links a.menu-item:hover { color: var(--text-white); }
+        .nav-links a.menu-item:hover::after { width: 100%; }
+
+        /* Typography & Utilities */
+        .text-center { text-align: center; }
+        .text-blue { color: var(--vivid-blue); }
+        
+        .mb-4 { margin-bottom: 16px; }
+        .mb-6 { margin-bottom: 24px; }
+        .mb-8 { margin-bottom: 32px; }
+        .mt-8 { margin-top: 32px; }
+
+        .section-header {
+            max-width: 700px;
+            margin: 0 auto 80px;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #A7BABE 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header p { font-size: 17px; color: var(--light-ash); }
+
+        /* Grids */
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+        /* Card Component */
+        .card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+            border: var(--border-subtle);
+            border-radius: var(--radius-card);
+            padding: 40px 32px;
+            transition: all 0.6s var(--ease-luxurious);
+            position: relative;
+            overflow: hidden;
+            display: flex; flex-direction: column;
+            z-index: 1;
+        }
+
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 142, 240, 0.05) 0%, transparent 100%);
+            z-index: -1; opacity: 0; transition: opacity 0.6s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 142, 240, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(0, 142, 240, 0.05);
+        }
+        
+        .card:hover::before { opacity: 1; }
+
+        .card-icon {
+            width: 60px; height: 60px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(0,142,240,0.1) 0%, rgba(0,117,255,0.05) 100%);
+            color: var(--vivid-blue);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 28px;
+            border: 1px solid rgba(0, 142, 240, 0.15);
+            transition: transform 0.6s var(--ease-luxurious);
+        }
+
+        .card:hover .card-icon { transform: scale(1.1) rotate(5deg); }
+
+        .card h3 { font-size: 22px; margin-bottom: 14px; transition: color 0.4s; }
+        .card:hover h3 { color: var(--vivid-blue); }
+        .card p { font-size: 15px; color: var(--light-ash); margin: 0; flex-grow: 1; }
+
+        /* 1. Hero Section */
+        .hero {
+            padding: 200px 0 120px;
+            position: relative;
+            text-align: center;
+            background: var(--navy-black);
+        }
+
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(4, 23, 52, 1) 0%, transparent 70%);
+            z-index: 0; pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            letter-spacing: -1.5px;
+            margin-bottom: 28px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #A7BABE 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.15;
+        }
+
+        .hero p {
+            font-size: 19px;
+            margin-bottom: 48px;
+            max-width: 680px;
+            margin-left: auto; margin-right: auto;
+            color: #8c9fa4;
+        }
+
+        .hero-actions {
+            display: flex; gap: 20px; justify-content: center; margin-bottom: 80px;
+        }
+
+        /* Luxurious Dashboard Mockup */
+        .dashboard-mockup {
+            position: relative;
+            z-index: 2;
+            max-width: 1040px;
+            margin: 0 auto;
+            perspective: 1200px;
+        }
+        
+        .dashboard-mockup::after {
+            content: ''; position: absolute; bottom: -20px; left: 10%; right: 10%; height: 20px;
+            background: rgba(0, 142, 240, 0.4); filter: blur(40px); z-index: -1;
+        }
+
+        .mockup-frame {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-top: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8), 0 0 80px rgba(0, 142, 240, 0.15);
+            overflow: hidden;
+            animation: floatUI 8s ease-in-out infinite;
+            transform-style: preserve-3d;
+        }
+        
+        @keyframes floatUI {
+            0% { transform: translateY(0px) rotateX(2deg) rotateY(0deg); }
+            50% { transform: translateY(-15px) rotateX(4deg) rotateY(1deg); }
+            100% { transform: translateY(0px) rotateX(2deg) rotateY(0deg); }
+        }
+
+        .mockup-header {
+            background: rgba(0,0,0,0.4);
+            padding: 16px 24px;
+            display: flex; gap: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            align-items: center;
+        }
+        
+        .mockup-dot { width: 12px; height: 12px; border-radius: 50%; }
+        .mockup-dot.red { background: #ff5f56; }
+        .mockup-dot.yellow { background: #ffbd2e; }
+        .mockup-dot.green { background: #27c93f; }
+        
+        .mockup-body {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            height: 420px;
+        }
+
+        .mu-sidebar {
+            background: rgba(0,0,0,0.2);
+            padding: 24px;
+            border-right: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .mu-nav-item {
+            height: 40px; border-radius: 8px; margin-bottom: 12px;
+            background: rgba(255,255,255,0.02);
+            display: flex; align-items: center; padding: 0 16px; gap: 12px;
+            transition: all 0.3s;
+        }
+        
+        .mu-nav-item.active { background: rgba(0, 142, 240, 0.15); border-left: 3px solid var(--vivid-blue); }
+
+        .mu-nav-icon { width: 18px; height: 18px; background: rgba(255,255,255,0.1); border-radius: 4px; }
+        .mu-nav-item.active .mu-nav-icon { background: var(--vivid-blue); box-shadow: 0 0 10px rgba(0,142,240,0.5);}
+        .mu-nav-line { height: 8px; width: 60px; background: rgba(255,255,255,0.1); border-radius: 4px; }
+        .mu-nav-item.active .mu-nav-line { background: rgba(255,255,255,0.4); }
+        
+        .mu-content { padding: 32px; display: flex; flex-direction: column; gap: 24px; }
+        
+        .mu-row-top { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        
+        .mu-stat-card {
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .mu-stat-card:hover { transform: translateY(-5px); background: rgba(0,142,240,0.05); border-color: rgba(0,142,240,0.2); }
+        
+        .mu-stat-title { height: 10px; width: 80px; background: rgba(255,255,255,0.1); border-radius: 4px; margin-bottom: 16px; }
+        .mu-stat-value { height: 24px; width: 120px; background: var(--text-white); border-radius: 4px; opacity: 0.9; margin-bottom: 12px; }
+        .mu-stat-trend { height: 10px; width: 60px; background: var(--success-green); border-radius: 4px; opacity: 0.8; }
+
+        .mu-chart-area {
+            flex-grow: 1;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 24px;
+            position: relative;
+            display: flex; flex-direction: column;
+        }
+        
+        .mu-chart-bars {
+            display: flex; align-items: flex-end; justify-content: space-between;
+            flex-grow: 1; padding-top: 24px; gap: 16px;
+        }
+        
+        .mu-bar {
+            flex: 1;
+            background: linear-gradient(180deg, var(--vivid-blue) 0%, rgba(0, 142, 240, 0.1) 100%);
+            border-radius: 6px 6px 0 0;
+            animation: barGrow 2s var(--ease-luxurious) forwards;
+            transform-origin: bottom;
+            opacity: 0;
+            box-shadow: 0 0 15px rgba(0, 142, 240, 0.2);
+        }
+        
+        .mu-bar:hover { background: linear-gradient(180deg, var(--electric-blue) 0%, rgba(0, 142, 240, 0.2) 100%); }
+
+        @keyframes barGrow {
+            0% { transform: scaleY(0.1); opacity: 0; }
+            100% { transform: scaleY(1); opacity: 1; }
+        }
+
+        /* Integrasi Data Partner */
+        .integration-logos {
+            display: flex; justify-content: center; align-items: center; gap: 50px;
+            margin-top: 80px; opacity: 0.5;
+            transition: all 0.8s var(--ease-luxurious);
+        }
+        
+        .integration-logos:hover { opacity: 1; }
+
+        .integration-logos span {
+            font-size: 22px; font-weight: 800; color: var(--text-white);
+            letter-spacing: 1.5px;
+            transition: all 0.4s;
+            cursor: default;
+        }
+        
+        .integration-logos span:hover { color: var(--vivid-blue); transform: scale(1.1); }
+
+        /* 2. Stats/KPI Section */
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+            margin-top: -60px; position: relative; z-index: 10;
+        }
+
+        .stat-box {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-top: 1px solid rgba(255,255,255,0.15);
+            border-radius: var(--radius-card);
+            padding: 40px 32px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            transition: all 0.6s var(--ease-luxurious);
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0,142,240,0.3);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.7), 0 0 30px rgba(0,142,240,0.1);
+        }
+
+        .stat-box h3 {
+            font-size: 48px; color: var(--vivid-blue); margin-bottom: 8px; font-weight: 800;
+            text-shadow: 0 0 20px rgba(0,142,240,0.3);
+        }
+        
+        .stat-box p { font-size: 15px; font-weight: 500; margin: 0; color: #e2e8f0; }
+
+        /* 3. Target Market */
+        .market-card {
+            text-align: center; padding: 40px 24px;
+            background: transparent;
+            border: 1px dashed rgba(255,255,255,0.15);
+            border-radius: var(--radius-card);
+            transition: all 0.5s var(--ease-luxurious);
+            cursor: pointer;
+        }
+        
+        .market-card:hover {
+            background: rgba(15, 23, 42, 0.6);
+            border-style: solid;
+            border-color: var(--vivid-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,142,240,0.1);
+        }
+        
+        .market-icon {
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 20px;
+            transition: all 0.5s var(--ease-luxurious);
+        }
+        
+        .market-card:hover .market-icon {
+            color: var(--vivid-blue);
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 10px rgba(0,142,240,0.4));
+        }
+
+        /* 4. How It Works */
+        .steps-container { max-width: 850px; margin: 0 auto; position: relative; }
+
+        .steps-container::before {
+            content: ''; position: absolute; top: 20px; bottom: 20px; left: 34px; width: 2px;
+            background: linear-gradient(180deg, var(--vivid-blue) 0%, rgba(0, 142, 240, 0.1) 100%);
+            z-index: 0;
+        }
+
+        .step-item {
+            display: flex; gap: 40px; margin-bottom: 56px; position: relative; z-index: 1;
+        }
+
+        .step-item:last-child { margin-bottom: 0; }
+
+        .step-number {
+            width: 70px; height: 70px; border-radius: 50%;
+            background: var(--navy-black);
+            border: 2px solid var(--vivid-blue);
+            color: var(--text-white);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; font-weight: 800; flex-shrink: 0;
+            box-shadow: 0 0 25px rgba(0, 142, 240, 0.3), inset 0 0 15px rgba(0, 142, 240, 0.2);
+            transition: all 0.5s var(--ease-luxurious);
+        }
+
+        .step-item:hover .step-number {
+            background: var(--vivid-blue);
+            box-shadow: 0 0 35px rgba(0, 142, 240, 0.5);
+            transform: scale(1.1);
+        }
+
+        .step-content {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+            border: var(--border-subtle);
+            border-radius: var(--radius-card);
+            padding: 32px 40px;
+            flex-grow: 1;
+            transition: all 0.6s var(--ease-luxurious);
+        }
+        
+        .step-content:hover {
+            transform: translateX(15px);
+            border-color: rgba(0, 142, 240, 0.4);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        }
+
+        .step-content h4 { font-size: 22px; margin-bottom: 12px; }
+        .step-content p { margin: 0; font-size: 16px; color: var(--light-ash); }
+
+        /* 5. Pricing */
+        .pricing-controls {
+            display: flex; justify-content: center; align-items: center; gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .pricing-label {
+            font-size: 18px; font-weight: 600; color: rgba(255,255,255,0.4);
+            cursor: pointer; transition: color 0.4s;
+        }
+        
+        .pricing-label.active { color: var(--text-white); text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+
+        .toggle-switch {
+            width: 70px; height: 38px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 99px; position: relative; cursor: pointer;
+            transition: background 0.4s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .toggle-switch::after {
+            content: ''; position: absolute; top: 4px; left: 4px; width: 28px; height: 28px;
+            background: var(--text-white); border-radius: 50%;
+            transition: transform 0.5s var(--ease-luxurious);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .toggle-switch.toggled { background: var(--vivid-blue); border-color: transparent; }
+        .toggle-switch.toggled::after { transform: translateX(32px); }
+
+        .pricing-card {
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(10px);
+            border: var(--border-subtle);
+            border-radius: var(--radius-card);
+            padding: 48px 40px; position: relative; display: flex; flex-direction: column;
+            transition: all 0.6s var(--ease-luxurious);
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255,255,255,0.2);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .pricing-card.popular {
+            border-color: rgba(0, 142, 240, 0.5);
+            background: linear-gradient(180deg, rgba(4, 23, 52, 0.9) 0%, rgba(15, 23, 42, 0.9) 100%);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 142, 240, 0.15);
+            transform: scale(1.05);
+            z-index: 2;
+        }
+        
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-10px);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 142, 240, 0.25);
+        }
+
+        .popular-badge {
+            position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
+            background: linear-gradient(90deg, var(--electric-blue), var(--vivid-blue));
+            color: white; padding: 8px 20px; border-radius: var(--radius-pill);
+            font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+            box-shadow: 0 10px 20px rgba(0,142,240,0.3);
+        }
+
+        .price-title { font-size: 24px; margin-bottom: 12px; }
+        .price-desc { font-size: 15px; color: var(--light-ash); margin-bottom: 32px; min-height: 46px; }
+        
+        .price-amount {
+            display: flex; align-items: flex-start; gap: 4px; margin-bottom: 12px;
+            transition: opacity 0.4s;
+        }
+        .price-currency { font-size: 24px; font-weight: 600; color: rgba(255,255,255,0.6); margin-top: 6px;}
+        .price-value { font-size: 52px; font-weight: 800; color: white; line-height: 1; letter-spacing: -1px; }
+        .price-period { font-size: 16px; color: var(--light-ash); align-self: flex-end; padding-bottom: 8px; }
+        
+        .price-saving { height: 30px; margin-bottom: 32px; transition: opacity 0.4s; }
+
+        .features-list { list-style: none; margin-top: 40px; margin-bottom: 40px; flex-grow: 1; }
+        .features-list li {
+            display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+            font-size: 15px; color: var(--text-white);
+        }
+        .features-list li i { color: var(--vivid-blue); flex-shrink: 0; }
+        
+        .features-list li.disabled { color: rgba(255,255,255,0.3); }
+        .features-list li.disabled i { color: rgba(255,255,255,0.2); }
+
+        /* Testimonials */
+        .testimonial-card {
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: var(--radius-card);
+            padding: 40px;
+            transition: all 0.5s var(--ease-luxurious);
+        }
+        
+        .testimonial-card:hover {
+            background: rgba(15, 23, 42, 0.8);
+            border-color: rgba(255,255,255,0.1);
+            transform: translateY(-8px);
+        }
+
+        .testimonial-text {
+            font-size: 17px; font-style: italic; margin-bottom: 32px; line-height: 1.8; color: #e2e8f0;
+        }
+
+        .testimonial-author { display: flex; align-items: center; gap: 16px; }
+
+        .author-avatar {
+            width: 56px; height: 56px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--dark-steel), var(--charcoal-slate));
+            border: 2px solid rgba(255,255,255,0.1);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 18px; color: white;
+        }
+
+        .author-info h5 { font-size: 17px; margin-bottom: 4px; }
+        .author-info p { font-size: 14px; color: var(--light-ash); margin: 0; }
+
+        /* FAQ */
+        .faq-item {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px; margin-bottom: 16px; overflow: hidden;
+            transition: all 0.4s var(--ease-luxurious);
+        }
+        
+        .faq-item:hover { border-color: rgba(0, 142, 240, 0.2); background: rgba(15, 23, 42, 0.7); }
+
+        .faq-question {
+            padding: 24px 32px; display: flex; justify-content: space-between; align-items: center;
+            cursor: pointer; font-weight: 600; font-size: 17px; color: var(--text-white);
+        }
+
+        .faq-question i {
+            transition: transform 0.5s var(--ease-luxurious);
+            color: var(--vivid-blue); background: rgba(0,142,240,0.1);
+            border-radius: 50%; padding: 4px;
+        }
+
+        .faq-item.active .faq-question i { transform: rotate(180deg); background: var(--vivid-blue); color: white;}
+
+        .faq-answer {
+            padding: 0 32px; max-height: 0; overflow: hidden;
+            transition: max-height 0.6s var(--ease-luxurious), padding 0.6s var(--ease-luxurious), opacity 0.4s;
+            font-size: 16px; color: var(--light-ash); opacity: 0; line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 32px 32px; max-height: 300px; opacity: 1;
+        }
+
+        /* Final CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--deep-space-blue) 0%, var(--navy-black) 100%);
+            border-top: 1px solid rgba(0, 142, 240, 0.15);
+            border-bottom: 1px solid rgba(0, 142, 240, 0.15);
+            text-align: center; padding: 120px 24px; position: relative; overflow: hidden;
+        }
+
+        .cta-section::after {
+            content: ''; position: absolute; top: 50%; left: 50%; width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(0,142,240,0.15) 0%, transparent 60%);
+            transform: translate(-50%, -50%); pointer-events: none;
+        }
+
+        .cta-section h2 { font-size: 48px; margin-bottom: 24px; position: relative; z-index: 1; letter-spacing:-1px;}
+        .cta-section p { font-size: 20px; margin-bottom: 48px; max-width: 700px; margin-left: auto; margin-right: auto; position: relative; z-index: 1; color: var(--light-ash);}
+
+        /* Footer */
+        .footer { background: var(--navy-black); padding: 100px 0 40px; position: relative; }
+        .footer::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); }
+
+        .footer-grid { display: grid; grid-template-columns: 2.5fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 80px; }
+
+        .footer-about p { margin-top: 20px; font-size: 15px; max-width: 350px; line-height: 1.8; }
+        .footer h5 { font-size: 17px; margin-bottom: 24px; color: white; }
+        
+        .footer-links li { margin-bottom: 16px; }
+        .footer-links a { font-size: 15px; color: var(--light-ash); transition: all 0.3s; display: inline-block;}
+        .footer-links a:hover { color: var(--vivid-blue); transform: translateX(5px); }
+
+        .footer-bottom {
+            padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex; justify-content: space-between; align-items: center; font-size: 14px;
+        }
+
+        /* Animations Framework (Luxury Fade In) */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(50px);
+            filter: blur(10px);
+            transition: opacity 1.2s var(--ease-luxurious), transform 1.2s var(--ease-luxurious), filter 1.2s var(--ease-luxurious);
+        }
+        
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+        
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .grid-3 { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+            .pricing-card.popular { transform: scale(1); }
+            .pricing-card.popular:hover { transform: translateY(-10px); }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 40px; }
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; margin-top: 40px; gap: 16px; }
+            .mockup-body { grid-template-columns: 1fr; height: auto; }
+            .mu-sidebar { display: none; }
+            .mu-row-top { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+            .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+            .section { padding: 80px 0; }
+            .hero { padding: 140px 0 80px; }
+            .step-item { flex-direction: column; gap: 24px; }
+            .steps-container::before { left: 34px; }
+            .cta-section h2 { font-size: 36px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Background -->
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <i data-lucide="bar-chart-2" class="logo-icon" size="28"></i>
+                StokPintar.id
+            </a>
+            <div class="nav-links">
+                <a href="#fitur" class="menu-item">Fitur</a>
+                <a href="#cara-kerja" class="menu-item">Cara Kerja</a>
+                <a href="#harga" class="menu-item">Harga</a>
+                <a href="#testimoni" class="menu-item">Testimoni</a>
+            </div>
+            <a href="#harga" class="btn btn-primary btn-sm">Mulai Gratis</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content fade-in-up">
+                <div class="badge badge-blue mb-8" style="margin: 0 auto 32px;">
+                    <i data-lucide="sparkles" size="14"></i>
+                    Platform AI Analytics UMKM #1 di Indonesia
+                </div>
+                <h1>Keputusan Bisnis Lebih Cerdas dengan Data, Bukan Tebakan.</h1>
+                <p>Platform SaaS berbasis kecerdasan buatan untuk UMKM. Olah data transaksi Anda menjadi prediksi stok, optimasi reorder, dan proyeksi arus kas secara real-time.</p>
+                <div class="hero-actions">
+                    <a href="#harga" class="btn btn-primary">
+                        Mulai Coba Gratis
+                        <i data-lucide="arrow-right" size="18"></i>
+                    </a>
+                    <a href="#cara-kerja" class="btn btn-secondary">
+                        Lihat Cara Kerja
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Dashboard Mockup -->
+            <div class="dashboard-mockup mt-8 fade-in-up delay-200">
+                <div class="mockup-frame">
+                    <div class="mockup-header">
+                        <div class="mockup-dot red"></div>
+                        <div class="mockup-dot yellow"></div>
+                        <div class="mockup-dot green"></div>
+                        <div style="flex-grow:1; text-align:center; font-size:12px; color:rgba(255,255,255,0.4); font-weight:500;">stokpintar.id/dashboard</div>
+                    </div>
+                    <div class="mockup-body">
+                        <div class="mu-sidebar">
+                            <div class="mu-nav-item active">
+                                <div class="mu-nav-icon"></div>
+                                <div class="mu-nav-line" style="width: 80px;"></div>
+                            </div>
+                            <div class="mu-nav-item">
+                                <div class="mu-nav-icon"></div>
+                                <div class="mu-nav-line"></div>
+                            </div>
+                            <div class="mu-nav-item">
+                                <div class="mu-nav-icon"></div>
+                                <div class="mu-nav-line" style="width: 70px;"></div>
+                            </div>
+                            <div class="mu-nav-item" style="margin-top: 40px; opacity:0.5;">
+                                <div class="mu-nav-icon"></div>
+                                <div class="mu-nav-line" style="width: 50px;"></div>
+                            </div>
+                        </div>
+                        <div class="mu-content">
+                            <div class="mu-row-top">
+                                <div class="mu-stat-card">
+                                    <div class="mu-stat-title"></div>
+                                    <div class="mu-stat-value"></div>
+                                    <div class="mu-stat-trend"></div>
+                                </div>
+                                <div class="mu-stat-card">
+                                    <div class="mu-stat-title"></div>
+                                    <div class="mu-stat-value" style="width: 90px;"></div>
+                                    <div class="mu-stat-trend" style="background: var(--vivid-blue);"></div>
+                                </div>
+                                <div class="mu-stat-card">
+                                    <div class="mu-stat-title"></div>
+                                    <div class="mu-stat-value" style="width: 100px;"></div>
+                                    <div class="mu-stat-trend"></div>
+                                </div>
+                            </div>
+                            <div class="mu-chart-area">
+                                <div style="position: absolute; top: 24px; left: 24px; font-size: 15px; font-weight: 600; color: white;">Prediksi Kebutuhan Stok (30 Hari)</div>
+                                <div class="mu-chart-bars">
+                                    <div class="mu-bar" style="height: 30%; animation-delay: 0.2s;"></div>
+                                    <div class="mu-bar" style="height: 50%; animation-delay: 0.4s;"></div>
+                                    <div class="mu-bar" style="height: 40%; animation-delay: 0.6s;"></div>
+                                    <div class="mu-bar" style="height: 75%; animation-delay: 0.8s; background: linear-gradient(180deg, var(--success-green) 0%, rgba(16,185,129,0.1) 100%); border-color:var(--success-green);"></div>
+                                    <div class="mu-bar" style="height: 60%; animation-delay: 1.0s;"></div>
+                                    <div class="mu-bar" style="height: 90%; animation-delay: 1.2s;"></div>
+                                    <div class="mu-bar" style="height: 80%; animation-delay: 1.4s;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="integration-logos fade-in-up delay-400">
+                <span>MOKA</span>
+                <span>majoo</span>
+                <span>GoBiz</span>
+                <span>Pawoon</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- KPI / Stats Section -->
+    <div class="container">
+        <div class="stats-grid fade-in-up delay-200">
+            <div class="stat-box">
+                <h3 id="count1">0</h3>
+                <p>UMKM Aktif Bergabung</p>
+            </div>
+            <div class="stat-box">
+                <h3 id="count2">0</h3>
+                <p>Rata-rata Penurunan Biaya Stok</p>
+            </div>
+            <div class="stat-box">
+                <h3 id="count3">0</h3>
+                <p>ROI Positif di Bulan Pertama</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Features Section -->
+    <section id="fitur" class="section">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <div class="badge badge-blue mb-6">Solusi Cerdas</div>
+                <h2>Berhenti Menebak, Mulai Mengelola dengan Presisi</h2>
+                <p>Fitur AI kami merubah data transaksi mentah dari kasir Anda menjadi rekomendasi operasional yang nyata, mencegah pemborosan, dan menyehatkan arus kas.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card fade-in-up">
+                    <div class="card-icon"><i data-lucide="trending-up" size="28"></i></div>
+                    <h3>Prediksi Kebutuhan Stok</h3>
+                    <p>AI kami mempelajari pola penjualan Anda, musim, dan tren lokal untuk memprediksi secara akurat barang apa yang akan laku minggu depan, menghindari dead-stock.</p>
+                </div>
+                <div class="card fade-in-up delay-100">
+                    <div class="card-icon"><i data-lucide="bell-ring" size="28"></i></div>
+                    <h3>Optimasi Reorder Point</h3>
+                    <p>Jangan pernah kehabisan barang terlaris. Sistem otomatis mengirim notifikasi via WhatsApp saat stok mendekati batas aman untuk di-reorder.</p>
+                </div>
+                <div class="card fade-in-up delay-200">
+                    <div class="card-icon"><i data-lucide="pie-chart" size="28"></i></div>
+                    <h3>Proyeksi Arus Kas</h3>
+                    <p>Laporan cerdas yang memproyeksikan pengeluaran belanja stok terhadap potensi pemasukan, memastikan Anda selalu memiliki cash flow yang sehat.</p>
+                </div>
+                <div class="card fade-in-up delay-300">
+                    <div class="card-icon"><i data-lucide="piggy-bank" size="28"></i></div>
+                    <h3>Rekomendasi Penghematan</h3>
+                    <p>Terima laporan bulanan otomatis yang mengidentifikasi produk dengan margin rendah atau perputaran lambat beserta rekomendasi aksi konkret.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Market Section -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <h2>Dirancang untuk Bisnis Anda</h2>
+                <p>Fokus di kota tier-2 dan tier-3. Sempurna untuk UMKM yang sudah memakai kasir digital namun belum punya waktu atau tim untuk menganalisis data secara mendalam.</p>
+            </div>
+            
+            <div class="grid-4">
+                <div class="market-card fade-in-up">
+                    <i data-lucide="store" size="48" class="market-icon"></i>
+                    <h4>Retail & Minimarket</h4>
+                </div>
+                <div class="market-card fade-in-up delay-100">
+                    <i data-lucide="coffee" size="48" class="market-icon"></i>
+                    <h4>Kafe & Kedai Kopi</h4>
+                </div>
+                <div class="market-card fade-in-up delay-200">
+                    <i data-lucide="utensils" size="48" class="market-icon"></i>
+                    <h4>Warung & Kuliner</h4>
+                </div>
+                <div class="market-card fade-in-up delay-300">
+                    <i data-lucide="shopping-bag" size="48" class="market-icon"></i>
+                    <h4>Toko Online</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="cara-kerja" class="section">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <div class="badge badge-blue mb-6">Alur Cerdas</div>
+                <h2>Cara Kerja StokPintar.id</h2>
+                <p>Tidak perlu instalasi software rumit atau belajar membaca grafik yang membingungkan. Kami rancang khusus agar semudah membaca pesan WhatsApp sehari-hari.</p>
+            </div>
+
+            <div class="steps-container">
+                <div class="step-item fade-in-up">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Integrasi Sekali Klik</h4>
+                        <p>Hubungkan aplikasi kasir digital Anda (Moka, Majoo, GoBiz) dengan platform kami hanya dalam 2 menit. Onboarding terpandu via WhatsApp atau Live Chat siap membantu Anda.</p>
+                    </div>
+                </div>
+                <div class="step-item fade-in-up delay-100">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Data Health Check & Analisis AI</h4>
+                        <p>Sistem AI kami akan langsung menyedot data historis transaksi Anda, membersihkannya, dan melakukan "Health Check" pada kondisi stok dan penjualan masa lalu.</p>
+                    </div>
+                </div>
+                <div class="step-item fade-in-up delay-200">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Terima Notifikasi & Rekomendasi Pintar</h4>
+                        <p>Alih-alih repot membuka dashboard setiap hari, sistem akan mengirimkan notifikasi reorder barang, prediksi kehabisan stok, dan tips manajemen harian langsung ke WhatsApp Anda.</p>
+                    </div>
+                </div>
+                <div class="step-item fade-in-up delay-300">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Evaluasi ROI & Penghematan Bulanan</h4>
+                        <p>Setiap akhir bulan, terima laporan otomatis yang merangkum total penghematan yang Anda capai, perbaikan arus kas, dan strategi pertumbuhan untuk bulan berikutnya.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="harga" class="section section-alt">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <h2>Investasi yang Membayar Dirinya Sendiri</h2>
+                <p>ROI positif sejak bulan pertama atau uang Anda kembali dengan garansi hasil 30 hari. Pilih paket langganan SaaS yang sesuai dengan ukuran bisnis Anda.</p>
+            </div>
+
+            <div class="pricing-controls fade-in-up delay-100">
+                <span class="pricing-label active" id="label-month">Bulanan</span>
+                <div class="toggle-switch" id="pricing-toggle"></div>
+                <span class="pricing-label" id="label-year">Tahunan <span class="badge badge-green ml-2" style="font-size: 11px; padding: 4px 8px;">Hemat 25%</span></span>
+            </div>
+
+            <div class="grid-3" style="align-items: center;">
+                <!-- Starter Plan -->
+                <div class="pricing-card fade-in-up delay-200">
+                    <h3 class="price-title">Starter</h3>
+                    <p class="price-desc">Solusi cerdas untuk usaha kecil yang mulai rapi.</p>
+                    <div class="price-amount" id="amt-starter">
+                        <span class="price-currency">Rp</span>
+                        <span class="price-value" id="price-starter">99</span>
+                        <span class="price-period" id="period-starter">.000 / bln</span>
+                    </div>
+                    <div class="price-saving"></div>
+                    <a href="#" class="btn btn-secondary" style="width: 100%;">Mulai Gratis</a>
+                    
+                    <ul class="features-list">
+                        <li><i data-lucide="check-circle-2"></i> Prediksi kebutuhan stok AI</li>
+                        <li><i data-lucide="check-circle-2"></i> Laporan arus kas mingguan</li>
+                        <li><i data-lucide="check-circle-2"></i> Laporan bulanan otomatis</li>
+                        <li><i data-lucide="check-circle-2"></i> Integrasi 1 kasir (POS)</li>
+                        <li class="disabled"><i data-lucide="x"></i> Rekomendasi penghematan</li>
+                        <li class="disabled"><i data-lucide="x"></i> Notif reorder otomatis (WA)</li>
+                    </ul>
+                </div>
+
+                <!-- Pro Plan (Popular) -->
+                <div class="pricing-card popular fade-in-up delay-300">
+                    <div class="popular-badge">Paling Diminati</div>
+                    <h3 class="price-title text-blue">Pro</h3>
+                    <p class="price-desc">Fokus pada pertumbuhan dan efisiensi maksimal.</p>
+                    <div class="price-amount" id="amt-pro">
+                        <span class="price-currency">Rp</span>
+                        <span class="price-value" id="price-pro">199</span>
+                        <span class="price-period" id="period-pro">.000 / bln</span>
+                    </div>
+                    <div class="price-saving" id="saving-pro"></div>
+                    <a href="#" class="btn btn-primary" style="width: 100%;">Coba Pro Gratis</a>
+                    
+                    <ul class="features-list">
+                        <li><i data-lucide="check-circle-2"></i> <b>Semua fitur Starter</b></li>
+                        <li><i data-lucide="check-circle-2"></i> Rekomendasi penghematan AI</li>
+                        <li><i data-lucide="check-circle-2"></i> Notif reorder via WhatsApp</li>
+                        <li><i data-lucide="check-circle-2"></i> ROI Calculator & Health Check</li>
+                        <li><i data-lucide="check-circle-2"></i> Multi-outlet integrasi (max 3)</li>
+                        <li><i data-lucide="check-circle-2"></i> Akses Newsletter Edukatif</li>
+                    </ul>
+                </div>
+                
+                <!-- Business Plan -->
+                <div class="pricing-card fade-in-up delay-400">
+                    <h3 class="price-title">Pro Tahunan</h3>
+                    <p class="price-desc">Investasi jangka panjang dengan benefit eksklusif.</p>
+                    <div class="price-amount">
+                        <span class="price-currency">Rp</span>
+                        <span class="price-value" id="price-business">1.799</span>
+                        <span class="price-period" id="period-business">.000 / thn</span>
+                    </div>
+                    <div class="price-saving">
+                        <span class="badge badge-green">Hemat 25% Selamanya</span>
+                    </div>
+                    <a href="#" class="btn btn-secondary" style="width: 100%;">Pilih Tahunan</a>
+                    
+                    <ul class="features-list">
+                        <li><i data-lucide="check-circle-2"></i> <b>Semua fitur Pro</b></li>
+                        <li><i data-lucide="check-circle-2"></i> Prioritas Support (Live Chat)</li>
+                        <li><i data-lucide="check-circle-2"></i> Early access fitur baru</li>
+                        <li><i data-lucide="check-circle-2"></i> Program loyalitas & Reward</li>
+                        <li><i data-lucide="check-circle-2"></i> Referral program aktif</li>
+                        <li><i data-lucide="check-circle-2"></i> Sesi konsultasi 1-on-1</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof & Testimonial -->
+    <section id="testimoni" class="section">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <h2>UMKM Lokal yang Semakin Bersinar</h2>
+                <p>Mini case study dan bukti nyata bahwa teknologi analitik bukan hanya milik korporat besar.</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="testimonial-card fade-in-up">
+                    <p class="testimonial-text">"Dulu selalu tebak-tebakan saat belanja stok ke supplier. Sering kejadian barang numpuk nggak laku, modal ketahan. Sejak pakai StokPintar, notif WA sangat membantu, arus kas kafe saya jadi sehat. ROI kerasa di bulan pertama!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">R</div>
+                        <div class="author-info">
+                            <h5>Reza Fahlevi</h5>
+                            <p>Pemilik, Kedai Kopi Senja (Malang)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in-up delay-100">
+                    <p class="testimonial-text">"Saya punya 2 minimarket di Tegal. Laporan otomatis akhir bulan yang menunjukkan potensi penghematan bikin saya sadar banyak kebocoran. Sekarang proses reorder kami sangat efisien dan terukur."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div class="author-info">
+                            <h5>Ayu Ningrum</h5>
+                            <p>Owner, Minimarket Berkah (Tegal)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in-up delay-200">
+                    <p class="testimonial-text">"Sangat cocok untuk orang yang awam IT seperti saya. Nggak perlu buka laptop, rekomendasi harian masuk ke WhatsApp, tinggal eksekusi. Platform yang mengerti UMKM beneran."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">B</div>
+                        <div class="author-info">
+                            <h5>Budi Santoso</h5>
+                            <p>Supplier Toko Online (Sidoarjo)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <h2>Pertanyaan Sering Diajukan</h2>
+            </div>
+            
+            <div style="max-width: 750px; margin: 0 auto;">
+                <div class="faq-item fade-in-up delay-100">
+                    <div class="faq-question">
+                        Apakah saya perlu menginput data manual setiap hari?
+                        <i data-lucide="chevron-down" size="20"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Tidak. Sistem kami terintegrasi langsung dengan kasir digital (POS) yang sudah Anda gunakan seperti Moka, Majoo, atau GoBiz. Data akan ditarik dan dianalisis secara otomatis di latar belakang.
+                    </div>
+                </div>
+                <div class="faq-item fade-in-up delay-200">
+                    <div class="faq-question">
+                        Bagaimana jika saya tidak mengerti membaca grafik?
+                        <i data-lucide="chevron-down" size="20"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Dashboard kami dirancang se-sederhana mungkin. Namun jika Anda tidak ada waktu membuka dashboard, AI kami akan meringkasnya dan mengirimkan rekomendasi konkret via notifikasi WhatsApp yang sangat mudah dimengerti.
+                    </div>
+                </div>
+                <div class="faq-item fade-in-up delay-300">
+                    <div class="faq-question">
+                        Apakah ada garansi jika tidak ada perubahan?
+                        <i data-lucide="chevron-down" size="20"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Ya. Kami memiliki Garansi Hasil 30 Hari. Jika dalam 30 hari pertama Anda tidak melihat penghematan operasional atau ROI yang positif, kami akan mengembalikan uang langganan Anda sepenuhnya tanpa syarat rumit.
+                    </div>
+                </div>
+                <div class="faq-item fade-in-up delay-400">
+                    <div class="faq-question">
+                        Bagaimana cara mendapatkan diskon tahunan?
+                        <i data-lucide="chevron-down" size="20"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Anda dapat memilih paket Pro Tahunan di awal untuk langsung menghemat 25%. Selain itu, kami memiliki Program Loyalitas dan Referral di mana Anda bisa mendapatkan reward dengan mengajak sesama pelaku UMKM.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-section">
+        <div class="container fade-in-up">
+            <h2>Ubah Data Menjadi Keuntungan Hari Ini</h2>
+            <p>Bergabung dengan 5.000+ UMKM cerdas lainnya. Tinggalkan metode manual, cegah pemborosan, dan maksimalkan pertumbuhan bisnis Anda bersama StokPintar.id.</p>
+            <a href="#harga" class="btn btn-primary" style="font-size: 17px; padding: 18px 40px; border-radius: 12px;">
+                Mulai 30 Hari Uji Coba Gratis
+            </a>
+            <p style="margin-top: 24px; font-size: 14px; color: rgba(255,255,255,0.4); margin-bottom: 0;">*Tidak perlu kartu kredit. Batal kapan saja.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about fade-in-up">
+                    <a href="#" class="logo" style="font-size: 22px;">
+                        <i data-lucide="bar-chart-2" class="logo-icon"></i>
+                        StokPintar.id
+                    </a>
+                    <p>SaaS platform manajemen stok berbasis AI yang dirancang khusus untuk memodernisasi efisiensi dan arus kas UMKM di Indonesia.</p>
+                </div>
+                <div class="fade-in-up delay-100">
+                    <h5>Produk</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Fitur AI Analytics</a></li>
+                        <li><a href="#">Integrasi POS</a></li>
+                        <li><a href="#">Harga & Paket</a></li>
+                        <li><a href="#">ROI Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="fade-in-up delay-200">
+                    <h5>Perusahaan</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Tentang Kami</a></li>
+                        <li><a href="#">Kisah Sukses UMKM</a></li>
+                        <li><a href="#">Kemitraan Konsultan</a></li>
+                        <li><a href="#">Kontak Support</a></li>
+                    </ul>
+                </div>
+                <div class="fade-in-up delay-300">
+                    <h5>Sumber Daya</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Blog Edukasi UMKM</a></li>
+                        <li><a href="#">Newsletter Bulanan</a></li>
+                        <li><a href="#">Panduan Penggunaan</a></li>
+                        <li><a href="#">Syarat & Ketentuan</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom fade-in-up delay-400">
+                <p>&copy; 2026 StokPintar.id. All rights reserved.</p>
+                <div style="display:flex; gap: 20px;">
+                    <a href="#" style="color: var(--light-ash); transition: color 0.3s;"><i data-lucide="instagram" size="20"></i></a>
+                    <a href="#" style="color: var(--light-ash); transition: color 0.3s;"><i data-lucide="linkedin" size="20"></i></a>
+                    <a href="#" style="color: var(--light-ash); transition: color 0.3s;"><i data-lucide="facebook" size="20"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Sticky Navbar Effect (Luxurious transition)
+        const nav = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for Scroll Animations (Fade-In-Up & Blur)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // KPI Counters Animation (Smooth Easing)
+        function animateCounter(id, start, end, duration, suffix = '') {
+            const obj = document.getElementById(id);
+            if (!obj) return;
+            
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                // easeOutExpo easing function for luxury feel
+                const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                
+                const current = Math.floor(easeProgress * (end - start) + start);
+                
+                const formatted = current.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+                obj.innerHTML = formatted + suffix;
+                
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Trigger counters when stats section is visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                setTimeout(() => animateCounter('count1', 0, 5000, 3000, '+'), 300);
+                setTimeout(() => animateCounter('count2', 0, 30, 2500, '%'), 400);
+                setTimeout(() => animateCounter('count3', 0, 98, 2500, '%'), 500);
+                statsObserver.disconnect();
+            }
+        }, { threshold: 0.5 });
+        
+        const statsGrid = document.querySelector('.stats-grid');
+        if(statsGrid) statsObserver.observe(statsGrid);
+
+        // Pricing Toggle Logic (Smooth Fade)
+        const toggleBtn = document.getElementById('pricing-toggle');
+        const labelMonth = document.getElementById('label-month');
+        const labelYear = document.getElementById('label-year');
+        
+        const amtStarter = document.getElementById('amt-starter');
+        const priceStarter = document.getElementById('price-starter');
+        const periodStarter = document.getElementById('period-starter');
+        
+        const amtPro = document.getElementById('amt-pro');
+        const pricePro = document.getElementById('price-pro');
+        const periodPro = document.getElementById('period-pro');
+        const savingPro = document.getElementById('saving-pro');
+        
+        let isYearly = false;
+
+        toggleBtn.addEventListener('click', () => {
+            isYearly = !isYearly;
+            
+            if (isYearly) {
+                toggleBtn.classList.add('toggled');
+                labelYear.classList.add('active');
+                labelMonth.classList.remove('active');
+                
+                // Fade out
+                amtStarter.style.opacity = 0;
+                amtPro.style.opacity = 0;
+                savingPro.style.opacity = 0;
+                
+                setTimeout(() => {
+                    priceStarter.innerText = "990";
+                    periodStarter.innerText = ".000 / thn";
+                    
+                    pricePro.innerText = "1.799";
+                    periodPro.innerText = ".000 / thn";
+                    savingPro.innerHTML = '<span class="badge badge-green" style="font-size:12px;">Hemat 25% (Rp 589k)</span>';
+                    
+                    // Fade in
+                    amtStarter.style.opacity = 1;
+                    amtPro.style.opacity = 1;
+                    savingPro.style.opacity = 1;
+                }, 400);
+
+            } else {
+                toggleBtn.classList.remove('toggled');
+                labelMonth.classList.add('active');
+                labelYear.classList.remove('active');
+                
+                // Fade out
+                amtStarter.style.opacity = 0;
+                amtPro.style.opacity = 0;
+                savingPro.style.opacity = 0;
+                
+                setTimeout(() => {
+                    priceStarter.innerText = "99";
+                    periodStarter.innerText = ".000 / bln";
+                    
+                    pricePro.innerText = "199";
+                    periodPro.innerText = ".000 / bln";
+                    savingPro.innerHTML = '';
+                    
+                    // Fade in
+                    amtStarter.style.opacity = 1;
+                    amtPro.style.opacity = 1;
+                    savingPro.style.opacity = 1;
+                }, 400);
+            }
+        });
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                // Close all
+                faqItems.forEach(i => i.classList.remove('active'));
+                // Toggle current
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
